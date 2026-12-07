@@ -119,8 +119,6 @@ public class Program
                     points.Add((ny,nx));
                 }
 
-                if(distance > requiredDistance) break;
-
                 if(!seen.Contains((ny,nx)))
                 {
                     q.Enqueue((ny,nx));

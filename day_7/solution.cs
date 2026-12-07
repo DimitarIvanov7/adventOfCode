@@ -60,29 +60,34 @@ public class Program
             return val;
         }
 
-        if(instruction.Contains("at")) {
-            var coords = GetCoordinates(instruction);
-            Coordinates[id] = coords;
-            return coords;
-            };
+        (int,int) coords;
 
-        if(instruction.Contains("from"))
+        if(instruction.Contains("at")) {
+            coords = GetCoordinates(instruction);
+        }
+        else if(instruction.Contains("from"))
         {
             string referencePoint = instruction.Last();
             var coordsDiff = GetCoordinates(instruction);
-            var coords = Solve(referencePoint);
-            return (coords.Item1 + coordsDiff.Item1, coords.Item2 + coordsDiff.Item2);
+            var refCoords = Solve(referencePoint);
+            coords = (refCoords.Item1 + coordsDiff.Item1, refCoords.Item2 + coordsDiff.Item2);
+
+        }
+        else
+        {
+            var referencePoint1 = instruction.Last();
+            var referencePoint2 = instruction[^3];
+
+            var referencePoint1Coords = Solve(referencePoint1);
+            var referencePoint2Coords = Solve(referencePoint2);
+
+            coords = ((referencePoint1Coords.Item1 + referencePoint2Coords.Item1) / 2, (referencePoint1Coords.Item2 + referencePoint2Coords.Item2) / 2);
 
         }
 
-        var referencePoint1 = instruction.Last();
-        var referencePoint2 = instruction[^3];
+        Coordinates[id] = coords;
 
-        var coords1 = Solve(referencePoint1);
-        var coords2 = Solve(referencePoint2);
-
-
-        return ((coords1.Item1 + coords2.Item1) / 2, (coords1.Item2 + coords2.Item2) / 2);
+        return coords;
 
     }
 

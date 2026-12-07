@@ -97,7 +97,9 @@ public class Program
 
         seen.Add(start);
 
-        while(q.Count > 0)
+        int distance = 0;
+
+        while(distance <= requiredDistance)
         {
             var current = q.Dequeue();
 
@@ -110,7 +112,7 @@ public class Program
                 int ny = y + dy;
                 int nx = x + dx;
 
-                int distance = CalculateDistanceBetweenPoints((ny,nx), (start.Item1, start.Item2));
+                distance = CalculateDistanceBetweenPoints((ny,nx), (start.Item1, start.Item2));
 
                 if(distance == requiredDistance)
                 {

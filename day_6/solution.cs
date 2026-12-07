@@ -22,14 +22,14 @@ public class Program
             
             foreach(var neighbour in neighbours)
             {
-                if(AdjList.ContainsKey(neighbour.Item1))
+                if(AdjList.TryGetValue(neighbour.Item1, out var existing1))
                 {
-                    AdjList[neighbour.Item1].Add(neighbour.Item2);
+                    existing1.Add(neighbour.Item2);
                 } else AdjList[neighbour.Item1] = [neighbour.Item2];
 
-                if(AdjList.ContainsKey(neighbour.Item2))
+                if(AdjList.TryGetValue(neighbour.Item2, out var existing2))
                 {
-                    AdjList[neighbour.Item2].Add(neighbour.Item1);
+                    existing2.Add(neighbour.Item1);
                 } else AdjList[neighbour.Item2] = [neighbour.Item1];
             }
             
@@ -65,7 +65,7 @@ public class Program
         Coordinates["2"] = (29,59);
         Coordinates["3"] = (56,35);
 
-        List<(int,int)>? answer = null;
+        IEnumerable<(int,int)>? answer = null;
 
         foreach(var coordinate in Coordinates)
         {
@@ -73,7 +73,7 @@ public class Program
             var pointsAtDistance = GetpointsAtDistance(coordinate.Value, distance);
 
             if(answer is null) answer = pointsAtDistance;
-            else answer = answer.Intersect(pointsAtDistance).ToList();
+            else answer = answer.Intersect(pointsAtDistance);
             
         }
 
@@ -124,9 +124,7 @@ public class Program
                     q.Enqueue((ny,nx));
                     seen.Add((ny,nx));
                 }
-
             }
-            
         } 
 
         return points;
@@ -168,8 +166,6 @@ public class Program
                     seen.Add(element);
                 }
             }
-
-            
         }
 
         return -1;

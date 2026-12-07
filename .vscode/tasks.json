@@ -1,0 +1,98 @@
+
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build-day-1",
+            "type": "process",
+            "command": "dotnet",
+            "args": ["build", "day_1/day_1.csproj"],
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "build-day-2",
+            "type": "process",
+            "command": "dotnet",
+            "args": ["build", "day_2/day_2.csproj"],
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "build-day-3",
+            "type": "process",
+            "command": "dotnet",
+            "args": ["build", "day_3/day_3.csproj"],
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "build-day-4",
+            "type": "process",
+            "command": "dotnet",
+            "args": ["build", "day_4/day_4.csproj"],
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "build-day-4",
+            "type": "process",
+            "command": "dotnet",
+            "args": ["build", "day_4/day_4.csproj"],
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "build-day-5",
+            "type": "process",
+            "command": "dotnet",
+            "args": ["build", "day_5/day_5.csproj"],
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "build-day-6",
+            "type": "process",
+            "command": "dotnet",
+            "args": ["build", "day_6/day_6.csproj"],
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "build-day-7",
+            "type": "process",
+            "command": "dotnet",
+            "args": ["build", "day_7/day_7.csproj"],
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "build-day-8",
+            "type": "process",
+            "command": "dotnet",
+            "args": ["build", "day_8/day_8.csproj"],
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "build-day-9",
+            "type": "process",
+            "command": "dotnet",
+            "args": ["build", "day_9/day_9.csproj"],
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "build-day-10",
+            "type": "process",
+            "command": "dotnet",
+            "args": ["build", "day_10/day_10.csproj"],
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "build-day-11",
+            "type": "process",
+            "command": "dotnet",
+            "args": ["build", "day_11/day_11.csproj"],
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "build-day-12",
+            "type": "process",
+            "command": "dotnet",
+            "args": ["build", "day_12/day_12.csproj"],
+            "problemMatcher": "$msCompile"
+        }
+
+    ]
+}

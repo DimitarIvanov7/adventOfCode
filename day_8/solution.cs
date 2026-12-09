@@ -10,13 +10,6 @@ public class Program
 
     public static async Task<int> Main()
     {
-        Solution();
-
-        return 0;
-    }
-
-    public static void Solution()
-    {
         double stringLength = seed.Length;
         double pageSize = 1;
 
@@ -41,9 +34,10 @@ public class Program
         }
 
         Console.WriteLine(result.ToString());
-       
+
+        return 0;
     }
-    
+
 
     public static double MapPasswordIndexToSeedIndex(double currentIndex, double pageSize, double endOfPageIndex)
     {

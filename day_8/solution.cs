@@ -19,21 +19,15 @@ public class Program
             pageSize++;
         }
 
-        List<double> mappedIndexes = [];
+        StringBuilder result = new StringBuilder("");
 
         for(double k = start-1; k < start + length -1; k++)
         {
-            mappedIndexes.Add(MapPasswordIndexToSeedIndex(k, pageSize-1, stringLength-1));
+            double mappedIndex = MapPasswordIndexToSeedIndex(k, pageSize-1, stringLength-1);
+            result.Append(seed[(int)mappedIndex]);
         }
 
-        StringBuilder result = new StringBuilder("");
-
-        foreach(double index in mappedIndexes)
-        {
-            result.Append(seed[(int)index]);
-        }
-
-        Console.WriteLine(result.ToString());
+        Console.WriteLine(result);
 
         return 0;
     }

@@ -140,21 +140,21 @@ public class Program
         for(int i = 0; i< availiableDirections.Count; i++)
         {
             var direction1 = availiableDirections[i];
-            (int dx1, int dy1) = availiableDirections[i];
+            (int dx1, int dy1) = direction1;
             int nx1 = x + dx1;
             int ny1 = y + dy1;
 
             for(int k = i+1; k< availiableDirections.Count; k++)
             {
                 var direction2 = availiableDirections[k];
-                (int dx2, int dy2) = availiableDirections[k];
+                (int dx2, int dy2) = direction2;
                 int nx2 = x + dx2;
                 int ny2 = y + dy2;
 
-                var result = GetAvailiableConnectingSymbol((ny1, nx1), availiableDirections[i], (ny2, nx2), availiableDirections[k]);
-                if(result is null) continue;
-                
-                availiableSymbols.Add(((ny1,nx1), (ny2,nx2),(char)result));
+                if(TryGetConnectingSymbol((ny1, nx1), direction1, (ny2, nx2), direction2, out char symbol))
+                {
+                    availiableSymbols.Add(((ny1,nx1), (ny2,nx2), symbol));
+                }
             }
         }
 
@@ -172,11 +172,17 @@ public class Program
         return availiableSymbols.Select(x => x.Item3).ToList();
     }
 
-    private static char? GetAvailiableConnectingSymbol((int,int) coord1, (int,int) direction1, (int,int) coord2, (int, int) direction2)
+    private static bool TryGetConnectingSymbol((int,int) coord1, (int,int) direction1, (int,int) coord2, (int, int) direction2, out char symbol)
     {
+        symbol = ' ';
+
         var intersection = GetAvailiableSymbol(coord1, direction1).Intersect(GetAvailiableSymbol(coord2, direction2));
+
+        if(!intersection.Any()) return false;
         
-        return intersection.Any() ? intersection.First() : null;
+        symbol = intersection.First();
+
+        return true;
     }
 
     private static HashSet<char> GetAvailiableSymbol((int,int) coord, (int,int) direction)

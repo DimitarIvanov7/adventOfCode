@@ -3,13 +3,6 @@ using System.Text.Json;
 
 namespace Solution;
 
-// public class ResolveFactory
-// {
-//     public abstract (int,int) Resolve()
-
-
-// }
-
 public class Program
 {
 
@@ -41,7 +34,7 @@ public class Program
 
     public static void Solution1()
     {
-        (int, int) result = Solve("SHOVEL");
+        (int, int) result = Solve("GDDBH");
 
         Console.WriteLine(result);
     }

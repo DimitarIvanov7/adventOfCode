@@ -7,7 +7,7 @@ public class Program
     private static readonly List<List<char>> Grid = [];
     private static readonly List<(int,int)> Directions = [(1,0), (0,1), (-1,0) , (0,-1)];
 
-    private static readonly Dictionary<(int,int), HashSet<char>> DirectionMapping = 
+    private static readonly Dictionary<(int,int), HashSet<char>> DirectionToSymbolsMapping = 
     new(){
         { (1,0) ,['-', '7', 'J']}, 
         { (0,1) ,['|', 'L', 'J']},
@@ -189,9 +189,9 @@ public class Program
     {
         (int y, int x) = coord;
 
-        if(Grid[y][x] != '.' && !DirectionMapping[direction].Contains(Grid[y][x])) return [];
+        if(Grid[y][x] != '.' && !DirectionToSymbolsMapping[direction].Contains(Grid[y][x])) return [];
 
-        return DirectionMapping[OppositeDirectionMapping[direction]];
+        return DirectionToSymbolsMapping[OppositeDirectionMapping[direction]];
     }
 
     private static double CalculatePrice() {
